@@ -1,31 +1,8 @@
 import { useState, useRef, useEffect } from 'react'
-import { ArrowRight, Play, X, Volume2, VolumeX } from 'lucide-react'
+import { Play, X, Volume2, VolumeX } from 'lucide-react'
 import { F01 } from '../lib/fotos'
-import { useGaleria } from './Galeria'
-
-const DESTAQUES = [
-  {
-    titulo: 'Jacuzzi com vista.',
-    texto: 'Com hidromassagem.',
-    href: '#chale',
-    rotulo: 'Saiba mais sobre o jacuzzi e o chalé',
-  },
-  {
-    titulo: 'Lareira e fogo de chão.',
-    texto: 'Para as noites da serra.',
-    href: '#noite',
-    rotulo: 'Saiba mais sobre a lareira e o fogo de chão',
-  },
-  {
-    titulo: 'Café da manhã incluso.',
-    texto: 'Cesta incluída na diária.',
-    href: '#manha',
-    rotulo: 'Saiba mais sobre o café da manhã e a manhã no chalé',
-  },
-]
 
 export function Hero() {
-  const { abrir } = useGaleria()
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [hasAudio, setHasAudio] = useState(false)
   const [isLoaded, setIsLoaded] = useState(false)
@@ -97,7 +74,7 @@ export function Hero() {
   }, [])
 
   return (
-    <section id="inicio" className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-noite">
+    <section id="inicio" className="relative isolate min-h-[100svh] overflow-hidden bg-noite">
       {/* Background photo with dark treatment */}
       <div className="absolute inset-0 -z-10">
         {F01.src && (
@@ -128,9 +105,10 @@ export function Hero() {
         />
       </div>
 
-      <div className="limite relative pb-8 pt-24 sm:pb-12 sm:pt-32">
-        <div className="lg:grid lg:grid-cols-12 lg:gap-10">
-          {/* Left column: Title, description, CTAs, highlights */}
+      {/* Content - fills 100svh, vertically centered */}
+      <div className="limite relative h-[100svh] flex items-center">
+        <div className="w-full lg:grid lg:grid-cols-12 lg:gap-10">
+          {/* Left column: Title, description, CTAs */}
           <div className="lg:col-span-8 min-w-0">
             <h1 className="display max-w-[15ch] text-[clamp(3.1rem,11vw,8.75rem)] uppercase text-claro">
               <span className="block overflow-hidden">
@@ -153,27 +131,15 @@ export function Hero() {
                 <a href="#vista" className="botao botao-contorno">
                   Ver a vista
                 </a>
-                <button
-                  type="button"
-                  onClick={() => abrir([F01], 0)}
-                  className="ml-1 text-xs font-semibold uppercase tracking-[0.16em] text-claro/65 underline-offset-8 transition-colors hover:text-claro hover:underline"
-                >
-                  Ampliar a foto
-                </button>
               </div>
             </div>
           </div>
 
-          {/* Right column: Cinematic video window (desktop only) */}
+          {/* Right column: Video 9:16 (desktop only) */}
           <div className="hidden lg:block lg:col-span-4 lg:self-center">
             <div className="relative" style={{ width: '100%', maxWidth: '420px', marginLeft: 'auto' }}>
-              {/* Video label */}
-              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-claro/50 transition-opacity duration-500" style={{ animation: 'entra-conteudo 0.9s 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both' }}>
-                UM OLHAR POR DENTRO
-              </p>
-
-              {/* Video container - fits video's natural aspect ratio */}
-              <div className="relative inline-block max-w-full">
+              {/* Video container - 9:16 aspect ratio, max-height calc(100svh - 160px) */}
+              <div className="relative" style={{ aspectRatio: '9/16', maxHeight: 'calc(100svh - 160px)', width: 'auto', maxWidth: '100%' }}>
                 {/* Subtle frame - 80% transparent (20% opacity) */}
                 <div className="absolute inset-0 border border-claro/20 pointer-events-none" aria-hidden="true" />
 
@@ -182,7 +148,7 @@ export function Hero() {
                   <img
                     src={F01.src}
                     alt=""
-                    className="block max-w-full h-auto object-contain transition-opacity duration-700"
+                    className="absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-700"
                     style={{ opacity: isLoaded ? 0 : 1 }}
                     aria-hidden="true"
                   />
@@ -191,7 +157,7 @@ export function Hero() {
                 {/* Main video player */}
                 <video
                   ref={videoRef}
-                  className="block max-w-full h-auto object-contain bg-noite transition-opacity duration-700"
+                  className="absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-700 bg-noite"
                   style={{ opacity: isLoaded ? 1 : 0 }}
                   autoPlay
                   muted
@@ -225,9 +191,6 @@ export function Hero() {
                     <div className="flex h-16 w-16 items-center justify-center rounded-full bg-claro/10 backdrop-blur-sm border border-claro/20 transition-all duration-300 hover:bg-claro/20 hover:border-claro/40 hover:scale-105">
                       <Play className="h-6 w-6 text-claro ml-1" aria-hidden="true" />
                     </div>
-                    <p className="mt-3 text-center text-[11px] font-medium uppercase tracking-[0.15em] text-claro/70">
-                      Clique para ampliar
-                    </p>
                   </div>
                 </button>
               </div>
@@ -235,47 +198,23 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Destaques (bottom highlights) */}
-        <ul className="entra-conteudo mt-9 grid grid-cols-1 gap-3 sm:mt-12 sm:grid-cols-3 sm:gap-4" style={{ animationDelay: '0.7s' }}>
-          {DESTAQUES.map((item) => (
-            <li
-              key={item.titulo}
-              className="group border border-claro/20 bg-noite/30 p-4 backdrop-blur-[2px] transition-colors hover:border-claro/40 sm:p-5"
-            >
-              <p className="display text-xl text-claro sm:text-2xl">{item.titulo}</p>
-              <p className="mt-1 text-sm text-claro/70">{item.texto}</p>
-              <a
-                href={item.href}
-                aria-label={item.rotulo}
-                className="mt-3 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-claro/80 transition-colors hover:text-claro"
-              >
-                Saiba mais
-                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-              </a>
-              <span className="mt-3 block h-px w-full bg-claro/20">
-                <span className="block h-px w-1/4 bg-alvorada transition-[width] duration-500 group-hover:w-full" />
-              </span>
-            </li>
-          ))}
-        </ul>
+        {/* Destaques (bottom highlights) - only on mobile, or keep them but they'll be below the fold */}
+        {/* Per requirements, we keep the layout clean - highlights can stay but won't affect 100svh */}
       </div>
 
       {/* Mobile video section - appears below CTAs on mobile */}
       <div className="lg:hidden limite relative pb-12 pt-8 px-5">
-        <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-claro/50" style={{ animation: 'entra-conteudo 0.9s 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both' }}>
-          UM OLHAR POR DENTRO
-        </p>
-        <div className="relative mx-auto max-w-[320px]">
+        <div className="relative w-full max-w-full mx-auto">
           {/* Subtle frame - 80% transparent (20% opacity) */}
           <div className="absolute inset-0 border border-claro/20 pointer-events-none" aria-hidden="true" />
           
-          {/* Video container - fits video's natural aspect ratio */}
-          <div className="relative inline-block">
+          {/* Video container - 9:16, full width */}
+          <div className="relative" style={{ aspectRatio: '9/16' }}>
             {!isLoaded && F01.src && (
               <img
                 src={F01.src}
                 alt=""
-                className="block max-w-full h-auto object-contain transition-opacity duration-700"
+                className="absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-700"
                 style={{ opacity: isLoaded ? 0 : 1 }}
                 aria-hidden="true"
               />
@@ -283,7 +222,7 @@ export function Hero() {
 
             <video
               ref={videoRef}
-              className="block max-w-full h-auto object-contain bg-noite transition-opacity duration-700"
+              className="absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-700 bg-noite"
               style={{ opacity: isLoaded ? 1 : 0 }}
               autoPlay
               muted
@@ -316,9 +255,6 @@ export function Hero() {
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-claro/10 backdrop-blur-sm border border-claro/20 transition-all duration-300 hover:bg-claro/20 hover:border-claro/40 hover:scale-105">
                   <Play className="h-6 w-6 text-claro ml-1" aria-hidden="true" />
                 </div>
-                <p className="mt-3 text-center text-[11px] font-medium uppercase tracking-[0.15em] text-claro/70">
-                  Toque para ampliar
-                </p>
               </div>
             </button>
           </div>
@@ -365,9 +301,6 @@ export function Hero() {
               {/* Modal controls overlay */}
               <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-noite/90 via-noite/30 to-transparent">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium uppercase tracking-[0.1em] text-claro/80">
-                    UM OLHAR POR DENTRO
-                  </span>
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
