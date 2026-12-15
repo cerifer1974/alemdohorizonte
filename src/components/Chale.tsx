@@ -70,6 +70,7 @@ export function Chale() {
                 foto={foto}
                 moldura="aspect-[4/5]"
                 onClick={() => abrir(DETALHES, indice)}
+                className="min-w-0"
               />
             ))}
           </div>
