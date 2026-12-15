@@ -258,14 +258,20 @@ export function Hero() {
           className="relative w-full border-t border-alvorada flex-shrink-0"
           style={{ borderTopWidth: '1px', maxHeight: `${infoBarHeight}px` }}
         >
-          {/* Desktop: 3 columns with vertical separators */}
+          {/* Desktop: 3 columns with vertical separators - frosted glass */}
           <div className="hidden lg:grid lg:grid-cols-3 lg:grid-flow-col h-full">
             {INFO_ITEMS.map((item, index) => (
               <div
                 key={item.titulo}
-                className="relative flex flex-col items-center justify-center py-4 px-4 h-full"
+                className="relative flex flex-col items-center justify-center py-5 px-6 h-full"
                 style={{
+                  background: 'rgba(255, 255, 255, 0.10)',
+                  backdropFilter: 'blur(10px)',
+                  WebkitBackdropFilter: 'blur(10px)',
+                  border: '1px solid rgba(255, 255, 255, 0.18)',
+                  borderTop: 'none',
                   borderRight: index < 2 ? '1px solid rgba(233,168,143,0.3)' : 'none',
+                  borderRadius: '0',
                 }}
               >
                 <p className="font-sofia font-bold text-[18px] leading-snug text-claro text-center">
@@ -278,12 +284,23 @@ export function Hero() {
             ))}
           </div>
 
-          {/* Mobile: stacked titles only, compact (max 120px total) */}
+          {/* Mobile: stacked titles only, compact (max 120px total) - frosted glass */}
           <div className="lg:hidden max-h-[120px] overflow-hidden">
             <div className="grid grid-cols-1 gap-0">
-              {INFO_ITEMS.map((item) => (
-                <div key={item.titulo} className="py-2.5 px-4 border-b border-claro/10">
-                  <p className="font-sofia font-bold text-[14px] leading-snug text-claro">
+              {INFO_ITEMS.map((item, index) => (
+                <div
+                  key={item.titulo}
+                  className="py-4 px-6"
+                  style={{
+                    background: 'rgba(255, 255, 255, 0.10)',
+                    backdropFilter: 'blur(10px)',
+                    WebkitBackdropFilter: 'blur(10px)',
+                    border: '1px solid rgba(255, 255, 255, 0.18)',
+                    borderTop: index === 0 ? 'none' : '1px solid rgba(255, 255, 255, 0.18)',
+                    borderRadius: '0',
+                  }}
+                >
+                  <p className="font-sofia font-bold text-[14px] leading-snug text-claro text-center">
                     {item.titulo}
                   </p>
                 </div>
