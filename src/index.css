@@ -15,6 +15,7 @@
     sans-serif;
   --font-display: "Arial Narrow", "Helvetica Neue Condensed", "Roboto Condensed", "Liberation Sans Narrow",
     ui-sans-serif, system-ui, sans-serif;
+  --font-sofia: "Sofia Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 @layer base {
