@@ -79,8 +79,22 @@ export function Hero() {
     }
   }, [])
 
+  // Hero min-height: max(100svh, 720px)
+  // Header reserve: 96px (header) + 24px = 120px
+  // Info bar max-height: 130px desktop
+  // Video max-height: calc(max(100svh, 720px) - 96px - 130px - 48px) = calc(max(100svh, 720px) - 274px)
+  const heroMinHeight = 'max(100svh, 720px)'
+  const headerReserve = 120 // 96 + 24
+  const infoBarHeight = 130
+  const videoGap = 48
+  const videoMaxHeight = `calc(${heroMinHeight} - ${headerReserve}px - ${infoBarHeight}px - ${videoGap}px)`
+
   return (
-    <section id="inicio" className="relative isolate min-h-[100svh] overflow-hidden bg-noite">
+    <section
+      id="inicio"
+      className="relative isolate overflow-hidden bg-noite"
+      style={{ minHeight: heroMinHeight }}
+    >
       {/* Background photo - lighter treatment, warmer */}
       <div className="absolute inset-0 -z-10">
         {F01.src && (
@@ -121,14 +135,28 @@ export function Hero() {
         />
       </div>
 
-      {/* Content - fills 100svh, vertically centered between header and bottom bar */}
-      <div className="limite relative h-[100svh] flex flex-col">
-        {/* Main grid area - takes remaining space after header, vertically centered */}
-        <div className="flex-1 flex items-center">
+      {/* Content - column structure: header reserve -> central area -> info bar */}
+      <div className="limite relative" style={{ minHeight: heroMinHeight, display: 'flex', flexDirection: 'column' }}>
+        {/* Header reserve - padding top equal to header height + 24px */}
+        <div className="w-full" style={{ paddingTop: `${headerReserve}px` }} />
+
+        {/* Central area - takes remaining space, vertically centers content */}
+        <div
+          className="flex-1 w-full flex items-center justify-center min-h-0"
+          style={{
+            maxHeight: `calc(${heroMinHeight} - ${headerReserve}px - ${infoBarHeight}px)`,
+          }}
+        >
           <div className="w-full lg:grid lg:grid-cols-12 lg:gap-10">
             {/* Left column: Title, description, CTAs */}
-            <div className="lg:col-span-8 min-w-0">
-              <h1 className="display max-w-[15ch] text-[clamp(3.1rem,11vw,8.75rem)] uppercase text-claro">
+            <div className="lg:col-span-8 min-w-0 flex flex-col items-start justify-center">
+              <h1
+                className="display max-w-[15ch] uppercase text-claro"
+                style={{
+                  fontSize: 'clamp(56px, 15svh, 140px)',
+                  lineHeight: '0.92',
+                }}
+              >
                 <span className="block overflow-hidden">
                   <span className="entra-titulo block">Além do</span>
                 </span>
@@ -137,8 +165,8 @@ export function Hero() {
                 </span>
               </h1>
 
-              <div className="entra-conteudo">
-                <p className="mt-6 max-w-[42ch] text-lg text-claro/85 sm:text-xl">
+              <div className="entra-conteudo w-full max-w-[42ch]">
+                <p className="mt-6 text-lg text-claro/85 sm:text-xl">
                   Chalé romântico a 1.670 m de altitude, em Bom Repouso, sul de Minas.
                 </p>
 
@@ -156,8 +184,16 @@ export function Hero() {
             {/* Right column: Video 9:16 (desktop only) */}
             <div className="hidden lg:block lg:col-span-4 lg:self-center">
               <div className="relative" style={{ width: '100%', maxWidth: '420px', marginLeft: 'auto' }}>
-                {/* Video container - 9:16 aspect ratio, max-height calc(100svh - 96px - 150px) = calc(100svh - 246px) */}
-                <div className="relative" style={{ aspectRatio: '9/16', maxHeight: 'calc(100svh - 246px)', width: 'auto', maxWidth: '100%' }}>
+                {/* Video container - 9:16 aspect ratio, max-height calculated */}
+                <div
+                  className="relative"
+                  style={{
+                    aspectRatio: '9/16',
+                    maxHeight: videoMaxHeight,
+                    width: 'auto',
+                    maxWidth: '100%',
+                  }}
+                >
                   {/* Subtle frame - 80% transparent (20% opacity) */}
                   <div className="absolute inset-0 border border-claro/20 pointer-events-none" aria-hidden="true" />
 
@@ -217,14 +253,17 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Bottom info bar - desktop: 3 columns with vertical separators, mobile: stacked titles only */}
-        <div className="relative w-full border-t border-alvorada" style={{ borderTopWidth: '1px' }}>
+        {/* Bottom info bar - desktop: max-height 130px, 3 columns with vertical separators */}
+        <div
+          className="relative w-full border-t border-alvorada flex-shrink-0"
+          style={{ borderTopWidth: '1px', maxHeight: `${infoBarHeight}px` }}
+        >
           {/* Desktop: 3 columns with vertical separators */}
-          <div className="hidden lg:grid lg:grid-cols-3 lg:grid-flow-col">
+          <div className="hidden lg:grid lg:grid-cols-3 lg:grid-flow-col h-full">
             {INFO_ITEMS.map((item, index) => (
               <div
                 key={item.titulo}
-                className="relative flex flex-col items-center justify-center py-5 px-4 min-h-[150px]"
+                className="relative flex flex-col items-center justify-center py-4 px-4 h-full"
                 style={{
                   borderRight: index < 2 ? '1px solid rgba(233,168,143,0.3)' : 'none',
                 }}
