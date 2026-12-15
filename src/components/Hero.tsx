@@ -172,17 +172,17 @@ export function Hero() {
                 UM OLHAR POR DENTRO
               </p>
 
-              {/* Video container with 4:5 aspect ratio */}
-              <div className="relative overflow-hidden" style={{ aspectRatio: '4/5' }}>
-                <div className="absolute inset-0 border border-claro/15 transition-colors duration-300 group-hover:border-claro/30" />
-                <div className="absolute inset-0 bg-gradient-to-t from-noite/60 via-noite/20 to-transparent pointer-events-none" />
+              {/* Video container - fits video's natural aspect ratio */}
+              <div className="relative inline-block max-w-full">
+                {/* Subtle frame - 80% transparent (20% opacity) */}
+                <div className="absolute inset-0 border border-claro/20 pointer-events-none" aria-hidden="true" />
 
                 {/* Poster image while loading */}
                 {!isLoaded && F01.src && (
                   <img
                     src={F01.src}
                     alt=""
-                    className="absolute inset-0 h-full w-full object-cover object-[58%_45%] transition-opacity duration-700"
+                    className="block max-w-full h-auto object-contain transition-opacity duration-700"
                     style={{ opacity: isLoaded ? 0 : 1 }}
                     aria-hidden="true"
                   />
@@ -191,7 +191,7 @@ export function Hero() {
                 {/* Main video player */}
                 <video
                   ref={videoRef}
-                  className="absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700"
+                  className="block max-w-full h-auto object-contain bg-noite transition-opacity duration-700"
                   style={{ opacity: isLoaded ? 1 : 0 }}
                   autoPlay
                   muted
