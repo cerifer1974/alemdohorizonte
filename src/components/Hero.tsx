@@ -261,11 +261,11 @@ export function Hero() {
       </div>
 
       {/* Mobile video section - appears below CTAs on mobile */}
-      <div className="lg:hidden limite relative pb-8 pt-6 px-5">
-        <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-claro/50" style={{ animation: 'entra-conteudo 0.9s 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both' }}>
+      <div className="lg:hidden limite relative pb-12 pt-8 px-5">
+        <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-claro/50" style={{ animation: 'entra-conteudo 0.9s 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both' }}>
           UM OLHAR POR DENTRO
         </p>
-        <div className="relative overflow-hidden" style={{ aspectRatio: '16/9' }}>
+        <div className="relative mx-auto" style={{ aspectRatio: '9/16', maxWidth: '320px', width: '100%' }}>
           <div className="absolute inset-0 border border-claro/15" />
           <div className="absolute inset-0 bg-gradient-to-t from-noite/60 via-noite/20 to-transparent pointer-events-none" />
 
@@ -273,7 +273,7 @@ export function Hero() {
             <img
               src={F01.src}
               alt=""
-              className="absolute inset-0 h-full w-full object-cover object-[58%_45%] transition-opacity duration-700"
+              className="absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-700"
               style={{ opacity: isLoaded ? 0 : 1 }}
               aria-hidden="true"
             />
@@ -281,7 +281,7 @@ export function Hero() {
 
           <video
             ref={videoRef}
-            className="absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700"
+            className="absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-700 bg-noite"
             style={{ opacity: isLoaded ? 1 : 0 }}
             autoPlay
             muted
