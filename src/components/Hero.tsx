@@ -265,60 +265,63 @@ export function Hero() {
         <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-claro/50" style={{ animation: 'entra-conteudo 0.9s 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both' }}>
           UM OLHAR POR DENTRO
         </p>
-        <div className="relative mx-auto" style={{ aspectRatio: '9/16', maxWidth: '320px', width: '100%' }}>
-          <div className="absolute inset-0 border border-claro/15" />
-          <div className="absolute inset-0 bg-gradient-to-t from-noite/60 via-noite/20 to-transparent pointer-events-none" />
+        <div className="relative mx-auto max-w-[320px]">
+          {/* Subtle frame - 80% transparent (20% opacity) */}
+          <div className="absolute inset-0 border border-claro/20 pointer-events-none" aria-hidden="true" />
+          
+          {/* Video container - fits video's natural aspect ratio */}
+          <div className="relative inline-block">
+            {!isLoaded && F01.src && (
+              <img
+                src={F01.src}
+                alt=""
+                className="block max-w-full h-auto object-contain transition-opacity duration-700"
+                style={{ opacity: isLoaded ? 0 : 1 }}
+                aria-hidden="true"
+              />
+            )}
 
-          {!isLoaded && F01.src && (
-            <img
-              src={F01.src}
-              alt=""
-              className="absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-700"
-              style={{ opacity: isLoaded ? 0 : 1 }}
-              aria-hidden="true"
-            />
-          )}
+            <video
+              ref={videoRef}
+              className="block max-w-full h-auto object-contain bg-noite transition-opacity duration-700"
+              style={{ opacity: isLoaded ? 1 : 0 }}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster="/img/casal-vista.jpg"
+              onLoadStart={() => setIsLoaded(false)}
+              onCanPlay={() => setIsLoaded(true)}
+              onError={(e) => {
+                console.warn('Video failed to load:', e)
+                setIsLoaded(true)
+              }}
+              onClick={openModal}
+              aria-label="Vídeo do chalé - clique para ampliar"
+            >
+              <source src="/img/video-hero-alem-do-horizonte.mp4" type="video/mp4" />
+            </video>
 
-          <video
-            ref={videoRef}
-            className="absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-700 bg-noite"
-            style={{ opacity: isLoaded ? 1 : 0 }}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/img/casal-vista.jpg"
-            onLoadStart={() => setIsLoaded(false)}
-            onCanPlay={() => setIsLoaded(true)}
-            onError={(e) => {
-              console.warn('Video failed to load:', e)
-              setIsLoaded(true)
-            }}
-            onClick={openModal}
-            aria-label="Vídeo do chalé - clique para ampliar"
-          >
-            <source src="/img/video-hero-alem-do-horizonte.mp4" type="video/mp4" />
-          </video>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation()
-              openModal()
-            }}
-            className="absolute inset-0 flex items-center justify-center p-8 transition-opacity duration-300 hover:opacity-100 opacity-0 group-hover:opacity-100 focus:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-alvorada focus-visible:ring-offset-2 focus-visible:ring-offset-noite"
-            aria-label="Abrir vídeo em tela cheia"
-          >
-            <div className="relative z-10">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-claro/10 backdrop-blur-sm border border-claro/20 transition-all duration-300 hover:bg-claro/20 hover:border-claro/40 hover:scale-105">
-                <Play className="h-6 w-6 text-claro ml-1" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                openModal()
+              }}
+              className="absolute inset-0 flex items-center justify-center p-8 transition-opacity duration-300 hover:opacity-100 opacity-0 group-hover:opacity-100 focus:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-alvorada focus-visible:ring-offset-2 focus-visible:ring-offset-noite"
+              aria-label="Abrir vídeo em tela cheia"
+            >
+              <div className="relative z-10">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-claro/10 backdrop-blur-sm border border-claro/20 transition-all duration-300 hover:bg-claro/20 hover:border-claro/40 hover:scale-105">
+                  <Play className="h-6 w-6 text-claro ml-1" aria-hidden="true" />
+                </div>
+                <p className="mt-3 text-center text-[11px] font-medium uppercase tracking-[0.15em] text-claro/70">
+                  Toque para ampliar
+                </p>
               </div>
-              <p className="mt-3 text-center text-[11px] font-medium uppercase tracking-[0.15em] text-claro/70">
-                Toque para ampliar
-              </p>
-            </div>
-          </button>
+            </button>
+          </div>
         </div>
       </div>
 
